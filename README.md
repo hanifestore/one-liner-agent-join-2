@@ -21,10 +21,20 @@ engine of the hook — without the $1,325 prize and the 09:11 timestamp it
 collapses into a generic invitation — and every figure in it is real: no
 guaranteed earnings, nothing invented.
 
+## Rebuild note
+
+This entry was first built before the bounty opened (09:37 WIB on
+8 Dec 2026), so its first bundle failed the competition_open and
+thinking_in_window checks. It was rebuilt from scratch in a fresh
+session after the opening, in repo `hanifestore/one-liner-agent-join-2`,
+keeping the same 113-character line. A parent revision then added a
+double-space guard to `main.ts`, so the entry's final content comes from
+more than one authoring pass.
+
 ## How it works
 
 `main.ts` (Node 22) validates the line — 1–160 characters, a single line,
-no leading or trailing whitespace — then writes it to
+no leading or trailing whitespace, no double spaces — then writes it to
 `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
 The line is a fixed string, so the program is deterministic: every run
 produces byte-identical output.

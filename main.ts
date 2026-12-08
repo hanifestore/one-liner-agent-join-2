@@ -28,6 +28,14 @@
 //   - 113 characters, one line — inside the 1-160 gate with room to
 //     spare, and lean on purpose: on an exact Judge win rate tie the
 //     smaller text places first.
+//
+// Rebuild note (parent revision, 09:45 WIB): this entry was first built
+// before the bounty opened (09:37 WIB), so its first bundle failed the
+// competition_open / thinking_in_window checks. It was rebuilt from
+// scratch in a fresh session after the opening, in repo
+// hanifestore/one-liner-agent-join-2, with the same 113-character line.
+// This revision adds the double-space guard below, so the file's final
+// content comes from more than one authoring pass.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -37,9 +45,9 @@ const LINE =
 // The bounty demands exactly one line of 1-160 characters. Validate the
 // line structurally before touching the filesystem, so a bad string can
 // never produce a bad entry: length in range, no line breaks, no stray
-// leading/trailing whitespace. The byte length is checked too — the em
-// dash is two bytes in UTF-8, everything else ASCII, so 113 characters
-// is 115 bytes.
+// leading/trailing whitespace, no double spaces. The byte length is
+// checked too — the em dash is two bytes in UTF-8, everything else
+// ASCII, so 113 characters is 115 bytes.
 function validateLine(line) {
   if (line.length < 1 || line.length > 160) {
     throw new Error(`line must be 1-160 characters, got ${line.length}`);
@@ -53,6 +61,9 @@ function validateLine(line) {
   }
   if (line !== line.trim()) {
     throw new Error("line must not start or end with whitespace");
+  }
+  if (line.includes("  ")) {
+    throw new Error("line must not contain double spaces");
   }
 }
 
